@@ -2,5 +2,5 @@
   "version": "0.2.0",
   "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.2.0/RoxPanel-0.2.0.zip",
   "sha256": "89b3d4abfc18f46bfd428e437f2497859e9b2b60ab2654899e3d1ae5cc90df6b",
-  "notes": "Collegamento diretto al simulatore con SimConnect (senza AAO), download di SimConnect.dll al primo avvio con consenso, puntino managed su velocita' e prua, finestra di stato ridisegnata."
+  "notes": "Direct connection to the simulator through SimConnect (no more AAO), SimConnect.dll download at first start with your consent, managed dot on speed and heading, redesigned status window."
 }

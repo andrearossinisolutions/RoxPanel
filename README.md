@@ -1,121 +1,121 @@
 # RoxPanel
 
-**RoxPanel** collega le periferiche fisiche di un cockpit al simulatore di volo. La prima periferica è **RoxFCU**: un pannello FCU (Flight Control Unit) per l'**Airbus A320 Fenix** in **Microsoft Flight Simulator 2024**, con manopole, tasti e due display, che si comporta come l'FCU vero.
+**RoxPanel** connects the physical devices of a cockpit to the flight simulator. The first device is **RoxFCU**: an FCU (Flight Control Unit) panel for the **Airbus A320 Fenix** in **Microsoft Flight Simulator 2024**, with knobs, buttons and two displays, that behaves like the real FCU.
 
-Questa repo contiene **solo le release** (il programma per Windows e il file che permette all'app di sapere se c'è una versione più nuova). Il codice sorgente è privato.
+This repository contains **only the releases** (the Windows program and the file that lets the app know whether a newer version exists). The source code is private.
 
-➡️ **[Scarica l'ultima versione](../../releases/latest)**
+➡️ **[Download the latest version](../../releases/latest)**
 
 ---
 
-## Cosa fa
+## What it does
 
-Il pannello RoxFCU ha:
+The RoxFCU panel has:
 
-- **4 manopole** con encoder rotativo, per **velocità (SPD)**, **prua (HDG)**, **quota (ALT)** e **velocità verticale (V/S)**. Ogni manopola si ruota, si **preme** (push) e si **tira** (pull, pressione lunga), come sull'aereo.
-- **6 pulsanti**: **AP1, AP2, ATHR, LOC, EXPED, APPR**.
-- **2 display LCD 16×2** che mostrano gli stessi valori del pannello reale, in colonne:
+- **4 knobs** with rotary encoders, for **speed (SPD)**, **heading (HDG)**, **altitude (ALT)** and **vertical speed (V/S)**. Each knob can be turned, **pushed** and **pulled** (long press), like on the aircraft.
+- **6 buttons**: **AP1, AP2, ATHR, LOC, EXPED, APPR**.
+- **2 LCD 16×2 displays** that show the same values as the real panel, in columns:
 
 ```
  SPD         HDG        ALT      V/S
  250         090      ·05000    +15oo
 ```
 
-Il display riproduce le convenzioni dell'FCU: quota a cinque cifre (5000 ft = `05000`), Mach (`.78`) al posto della velocità quando serve, trattini quando un valore è "dashed", il puntino accanto a velocità, prua e quota quando sono in modo *managed*, e la velocità verticale con gli ultimi due zeri più piccoli.
+The display reproduces the FCU conventions: five-digit altitude (5000 ft = `05000`), Mach (`.78`) instead of speed when needed, dashes when a value is "dashed", the dot next to speed, heading and altitude when they are in *managed* mode, and the vertical speed with the last two zeros smaller.
 
-RoxPanel mostra anche in tempo reale lo **stato del sistema**: se il simulatore risponde, se la periferica è collegata, se c'è un aggiornamento.
+RoxPanel also shows the **system status** in real time: whether the simulator responds, whether the device is connected, and whether an update is available.
 
-## Come funziona
+## How it works
 
 ```mermaid
 flowchart LR
-    subgraph Pannello["Pannello RoxFCU"]
-        P1["Manopole e tasti"]
-        P2["2 display LCD"]
+    subgraph Panel["RoxFCU panel"]
+        P1["Knobs and buttons"]
+        P2["2 LCD displays"]
     end
-    subgraph PC["PC Windows"]
+    subgraph PC["Windows PC"]
         R["RoxPanel"]
         S["MSFS 2024 + Fenix A320<br/>(SimConnect)"]
     end
-    P1 -- "pressioni e rotazioni<br/>(USB HID, gamepad)" --> R
-    R -- "valori da mostrare<br/>(USB HID)" --> P2
-    R -- "comandi FCU" --> S
-    S -- "stato dell'FCU" --> R
+    P1 -- "presses and rotations<br/>(USB HID, gamepad)" --> R
+    R -- "values to display<br/>(USB HID)" --> P2
+    R -- "FCU commands" --> S
+    S -- "FCU state" --> R
 ```
 
-1. **Il pannello** è visto dal computer come un **gamepad USB** (un'unica interfaccia HID). Quando giri una manopola o premi un tasto, invia un report con lo stato di tutti i controlli.
-2. **RoxPanel** legge quei report, riconosce i fronti (una rotazione, una pressione breve o lunga) e li traduce in **comandi per l'FCU del Fenix**, che invia direttamente al simulatore tramite **SimConnect**.
-3. In senso inverso RoxPanel **legge dal simulatore i valori dell'FCU** (sempre via SimConnect) (velocità, prua, quota, velocità verticale e i relativi flag) e li manda al pannello, che li disegna sui display. Il pannello aggiorna solo ciò che cambia.
-4. Il pannello e il programma si controllano a vicenda con un **segnale di vita** (heartbeat): se RoxPanel si ferma, il display mostra `ERROR: NO LINK`; se è il simulatore a non rispondere, mostra `SIMCONNECT OFF`.
+1. **The panel** is seen by the computer as a **USB gamepad** (a single HID interface). When you turn a knob or press a button, it sends a report with the state of all the controls.
+2. **RoxPanel** reads those reports, detects the edges (a rotation, a short or long press) and translates them into **commands for the Fenix FCU**, which it sends directly to the simulator through **SimConnect**.
+3. In the opposite direction RoxPanel **reads the FCU values from the simulator** (again through SimConnect): speed, heading, altitude, vertical speed and their flags. It sends them to the panel, which draws them on the displays. The panel only updates what changes.
+4. The panel and the program check each other with a **heartbeat**: if RoxPanel stops, the display shows `ERROR: NO LINK`; if the simulator does not respond, it shows `SIMCONNECT OFF`.
 
-### Perché un gamepad
+### Why a gamepad
 
-Alcuni ambienti, come i PC cloud, inoltrano al PC remoto solo le periferiche USB con una singola interfaccia HID (come joystick e manette). Un dispositivo "composito" (tastiera + porta seriale + disco) non passa. RoxFCU è quindi progettato come un **unico dispositivo HID**, che funziona sia su un PC Windows locale sia su un PC Windows in cloud con inoltro USB.
+Some environments, such as cloud PCs, forward to the remote PC only USB devices with a single HID interface (like joysticks and throttles). A "composite" device (keyboard + serial port + disk) does not get through. RoxFCU is therefore designed as a **single HID device**, which works both on a local Windows PC and on a cloud Windows PC with USB forwarding.
 
-### Modalità del pannello
+### Panel modes
 
-- **Funzionamento normale**: gamepad HID, nessun disco o console esposti.
-- **Manutenzione** (si attiva con un ponticello all'avvio): il pannello si presenta come disco USB per aggiornare il suo firmware, e non invia comandi.
+- **Normal operation**: HID gamepad, no disk or console exposed.
+- **Maintenance** (enabled with a jumper at power-up): the panel shows up as a USB disk to update its firmware, and sends no commands.
 
-## Requisiti
+## Requirements
 
-- **Windows** (provato su Windows 11), anche un PC cloud con inoltro delle periferiche USB.
-- **Microsoft Flight Simulator 2024** con l'**Airbus A320 Fenix**.
-- **SimConnect.dll** (la libreria di Microsoft per parlare con il simulatore): al primo avvio, se non è già sul PC, RoxPanel propone di scaricarla (vedi sotto). Non serve nessun altro programma.
-- Il pannello **RoxFCU** collegato via USB.
+- **Windows** (tested on Windows 11), including a cloud PC with USB forwarding.
+- **Microsoft Flight Simulator 2024** with the **Airbus A320 Fenix**.
+- **SimConnect.dll** (Microsoft's library to talk to the simulator): at first start, if it is not already on the PC, RoxPanel offers to download it (see below). No other program is needed.
+- The **RoxFCU** panel connected via USB.
 
-## Installare e usare
+## Install and use
 
-1. Scarica `RoxPanel-X.Y.Z.zip` dalla sezione **Releases**.
-2. Estrailo in una cartella a tua scelta (non serve installare Python).
-3. Avvia `RoxPanel.exe`.
-4. Se Windows mostra l'avviso *"Windows ha protetto il PC"* (SmartScreen): l'eseguibile non è ancora firmato digitalmente. Scegli **Ulteriori informazioni → Esegui comunque**. Puoi verificare lo zip con lo **SHA-256** indicato nelle note di ogni release.
+1. Download `RoxPanel-X.Y.Z.zip` from the **Releases** section.
+2. Extract it to a folder of your choice (no need to install Python).
+3. Run `RoxPanel.exe`.
+4. If Windows shows the *"Windows protected your PC"* warning (SmartScreen): the executable is not digitally signed yet. Choose **More info → Run anyway**. You can check the zip with the **SHA-256** shown in the notes of each release.
 
-La finestra di stato mostra una riga per ogni componente: **simulatore**, **SimConnect.dll**, lettura dei dati dell'**FCU**, **RoxFCU** collegato e **aggiornamenti**. Un cerchio **verde** significa che è tutto a posto, **giallo** un avviso, **rosso** un errore e **grigio** un controllo in attesa.
+The status window shows one line for each component: **simulator**, **SimConnect.dll**, reading of the **FCU** data, **RoxFCU** connected and **updates**. A **green** circle means everything is fine, **yellow** a warning, **red** an error and **grey** a pending check.
 
-### Primo avvio senza SimConnect.dll
+### First start without SimConnect.dll
 
-Se RoxPanel non trova `SimConnect.dll`, la finestra mostra solo un pulsante **"Scarica SimConnect.dll"**: il programma resta in attesa finché non la procuri. Dopo che hai confermato, RoxPanel la scarica da PyPI (dal pacchetto `SimConnect`, versione e impronta SHA-256 fissate nel programma, solo da `files.pythonhosted.org`) e la salva in `%LOCALAPPDATA%\RoxPanel\vendor`, poi si collega senza riavvio. Nulla viene scaricato senza il tuo consenso.
+If RoxPanel cannot find `SimConnect.dll`, the window shows only a **"Download SimConnect.dll"** button: the program waits until you provide it. After you confirm, RoxPanel downloads it from PyPI (from the `SimConnect` package, with version and SHA-256 fingerprint fixed in the program, only from `files.pythonhosted.org`) and saves it in `%LOCALAPPDATA%\RoxPanel\vendor`, then connects without a restart. Nothing is downloaded without your consent.
 
-- La DLL è di Microsoft e **non è inclusa nello zip**: la licenza non chiarisce la ridistribuzione, quindi la scarichi tu. Il pacchetto `SimConnect` è sotto licenza AGPL-3.0: RoxPanel non lo usa né lo ridistribuisce, ne estrae solo quel file.
-- In alternativa copia tu `SimConnect.dll` (64 bit, dall'SDK di MSFS) accanto a `RoxPanel.exe` o in una cartella `vendor`.
-- Per rimuoverla basta cancellare `%LOCALAPPDATA%\RoxPanel\vendor\SimConnect.dll` a RoxPanel chiuso.
-- La DLL del pacchetto nasce per MSFS 2020 ma funziona anche con MSFS 2024.
+- The DLL belongs to Microsoft and is **not included in the zip**: the license does not clarify redistribution, so you download it yourself. The `SimConnect` package is under the AGPL-3.0 license: RoxPanel does not use or redistribute it, it only extracts that single file.
+- Alternatively, copy `SimConnect.dll` yourself (64-bit, from the MSFS SDK) next to `RoxPanel.exe` or into a `vendor` folder.
+- To remove it, just delete `%LOCALAPPDATA%\RoxPanel\vendor\SimConnect.dll` while RoxPanel is closed.
+- The package's DLL was built for MSFS 2020 but also works with MSFS 2024.
 
-I log di funzionamento si trovano nella cartella `logs` accanto a `RoxPanel.exe`.
+Operation logs are in the `logs` folder next to `RoxPanel.exe`.
 
-## Aggiornamenti
+## Updates
 
-All'avvio RoxPanel legge il file [`latest.json`](latest.json) di questa repo per sapere qual è l'ultima versione pubblicata. Se ce n'è una più nuova, la riga **Aggiornamento** diventa gialla e ti dice quale. L'app **non scarica né installa nulla da sola**: l'aggiornamento si scarica a mano dalla sezione Releases. Se la rete non c'è, l'avvio prosegue normalmente.
+At startup RoxPanel reads the [`latest.json`](latest.json) file of this repository to know the latest published version. If a newer one exists, the **Update** line turns yellow and tells you which. The app **does not download or install anything by itself**: you download the update by hand from the Releases section. If there is no network, startup continues normally.
 
-## Cosa c'è in questa versione
+## What is in this version
 
-- **0.2.0**: RoxPanel parla **direttamente con il simulatore tramite SimConnect**, senza più AAO. Download di `SimConnect.dll` al primo avvio (con consenso), con schermata dedicata. Il puntino *managed* ora c'è anche su velocità e prua (con la preselezione che mostra il valore e poi torna ai trattini, come l'FCU vero). Finestra di stato più compatta e ordinata, con i nomi RoxFCU. Riconnessione automatica se il simulatore si chiude e si riapre.
-- **0.1.0**: prima versione pubblica. Finestra di stato, comunicazione con il pannello RoxFCU come gamepad HID, lettura e comando dell'FCU del Fenix A320 tramite AAO, display a colonne, avviso di nuove versioni.
+- **0.2.0**: RoxPanel talks **directly to the simulator through SimConnect**, with no more AAO. Download of `SimConnect.dll` at first start (with your consent), with a dedicated screen. The *managed* dot is now also on speed and heading (with the preselection showing the value and then going back to dashes, like the real FCU). A more compact and tidy status window, with the RoxFCU names. Automatic reconnection if the simulator is closed and reopened.
+- **0.1.0**: first public version. Status window, communication with the RoxFCU panel as an HID gamepad, reading and commanding of the Fenix A320 FCU through AAO, column displays, notice of new versions.
 
-## Prossimi passi
+## Next steps
 
-Idee in valutazione, nessuna promessa di tempi:
+Ideas under evaluation, no promises on timing:
 
-- **Aggiornamento automatico** dell'app dalla finestra di stato.
-- **Altre periferiche** oltre all'FCU, con lo stesso approccio (un solo dispositivo HID per pannello).
-- **Modo TRK/FPA** dell'FCU sui display.
+- **Automatic update** of the app from the status window.
+- **Other devices** besides the FCU, with the same approach (a single HID device per panel).
+- **TRK/FPA mode** of the FCU on the displays.
 
-## Limiti noti
+## Known limits
 
-- Funziona solo su **Windows** e solo con l'**A320 Fenix**.
-- L'eseguibile **non è firmato**: Windows può mostrare un avviso alla prima apertura.
-- Se gli stessi pulsanti sono assegnati anche in altri programmi (per esempio un software di mappatura), il comando può essere eseguito due volte.
+- It works only on **Windows** and only with the **A320 Fenix**.
+- The executable is **not signed**: Windows may show a warning the first time you open it.
+- If the same buttons are also assigned in other programs (for example a mapping software), the command may be executed twice.
 
-## Informazioni sulla repo
+## About this repository
 
-| File | A cosa serve |
+| File | What it is for |
 |---|---|
-| `latest.json` | Versione più recente, indirizzo di download e hash SHA-256, letti dall'app |
-| Releases | I pacchetti `RoxPanel-X.Y.Z.zip` |
+| `latest.json` | Latest version, download address and SHA-256 hash, read by the app |
+| Releases | The `RoxPanel-X.Y.Z.zip` packages |
 
-## Licenza
+## License
 
-Uso **non commerciale** consentito, **senza modifiche**. Ogni scopo commerciale è vietato e va concordato per iscritto scrivendo a **andrea@rossinisolutions.com**. Il testo completo è nel file [`LICENSE`](LICENSE).
+**Non-commercial** use is allowed, **without modifications**. Any commercial purpose is prohibited and must be agreed in writing by emailing **andrea@rossinisolutions.com**. The full text is in the [`LICENSE`](LICENSE) file.
 
-Progetto personale di **Andrea Rossini**, **Rossini Solutions**. RoxPanel è un progetto indipendente e non è affiliato a Fenix Simulations, Microsoft o Asobo.
+A personal project by **Andrea Rossini**, **Rossini Solutions**. RoxPanel is an independent project and is not affiliated with Fenix Simulations, Microsoft or Asobo.
