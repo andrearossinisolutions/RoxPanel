@@ -63,6 +63,7 @@ Some environments, such as cloud PCs, forward to the remote PC only USB devices 
 - **Microsoft Flight Simulator 2024** with the **Airbus A320 Fenix**.
 - **SimConnect.dll** (Microsoft's library to talk to the simulator): at first start, if it is not already on the PC, RoxPanel offers to download it (see below). No other program is needed.
 - The **RoxFCU** panel connected via USB.
+- **Power**: USB 5 V, with at least **500 mA** available for the panel. Connect it directly to the computer. If you use a hub shared with other devices, it must be a self-powered hub.
 
 ## Install and use
 
