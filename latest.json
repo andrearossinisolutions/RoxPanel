@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.2.0/RoxPanel-0.2.0.zip",
-  "sha256": "89b3d4abfc18f46bfd428e437f2497859e9b2b60ab2654899e3d1ae5cc90df6b",
-  "notes": "Direct connection to the simulator through SimConnect (no more AAO), SimConnect.dll download at first start with your consent, managed dot on speed and heading, redesigned status window."
+  "version": "0.3.0",
+  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.3.0/RoxPanel-0.3.0.zip",
+  "sha256": "6a903bb44ac1598335dabb26e574f8ab5f1a9a0fc7ed14f163f53985c2f3c561",
+  "notes": "New status window with a night cockpit style, Advanced > Restart, interface in English. Requires Microsoft Edge WebView2 Runtime."
 }

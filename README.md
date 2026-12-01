@@ -61,6 +61,7 @@ Some environments, such as cloud PCs, forward to the remote PC only USB devices 
 
 - **Windows** (tested on Windows 11), including a cloud PC with USB forwarding.
 - **Microsoft Flight Simulator 2024** with the **Airbus A320 Fenix**.
+- **Microsoft Edge WebView2 Runtime**, used by the RoxPanel window (normally already present on Windows 11). Without it the program does not start.
 - **SimConnect.dll** (Microsoft's library to talk to the simulator): at first start, if it is not already on the PC, RoxPanel offers to download it (see below). No other program is needed.
 - The **RoxFCU** panel connected via USB.
 - **Power**: USB 5 V, with at least **500 mA** available for the panel. Connect it directly to the computer. If you use a hub shared with other devices, it must be a self-powered hub.
@@ -68,11 +69,18 @@ Some environments, such as cloud PCs, forward to the remote PC only USB devices 
 ## Install and use
 
 1. Download `RoxPanel-X.Y.Z.zip` from the **Releases** section.
-2. Extract it to a folder of your choice (no need to install Python).
+2. Before extracting, right-click the zip, choose **Properties** and tick **Unblock** if shown: otherwise Windows may block some files and the window does not open. Then extract it to a folder of your choice (no need to install Python).
 3. Run `RoxPanel.exe`.
 4. If Windows shows the *"Windows protected your PC"* warning (SmartScreen): the executable is not digitally signed yet. Choose **More info → Run anyway**. You can check the zip with the **SHA-256** shown in the notes of each release.
 
 The status window shows one line for each component: **simulator**, **SimConnect.dll**, reading of the **FCU** data, **RoxFCU** connected and **updates**. A **green** circle means everything is fine, **yellow** a warning, **red** an error and **grey** a pending check.
+
+The buttons of the window:
+
+- **Reconnect**: connects again.
+- **Show log**: shows or hides the operation log.
+- **Advanced > Restart**: closes and restarts RoxPanel, after confirmation.
+- **Exit**: closes RoxPanel.
 
 ### First start without SimConnect.dll
 
@@ -91,6 +99,7 @@ At startup RoxPanel reads the [`latest.json`](latest.json) file of this reposito
 
 ## What is in this version
 
+- **0.3.0**: new status window with a night cockpit style, **Advanced > Restart**, and the whole interface in English. The window now needs the Microsoft Edge WebView2 Runtime.
 - **0.2.0**: RoxPanel talks **directly to the simulator through SimConnect**, with no more AAO. Download of `SimConnect.dll` at first start (with your consent), with a dedicated screen. The *managed* dot is now also on speed and heading (with the preselection showing the value and then going back to dashes, like the real FCU). A more compact and tidy status window, with the RoxFCU names. Automatic reconnection if the simulator is closed and reopened.
 - **0.1.0**: first public version. Status window, communication with the RoxFCU panel as an HID gamepad, reading and commanding of the Fenix A320 FCU through AAO, column displays, notice of new versions.
 
