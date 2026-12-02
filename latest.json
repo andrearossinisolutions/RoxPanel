@@ -1,6 +1,6 @@
 {
-  "version": "0.3.0",
-  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.3.0/RoxPanel-0.3.0.zip",
-  "sha256": "6a903bb44ac1598335dabb26e574f8ab5f1a9a0fc7ed14f163f53985c2f3c561",
-  "notes": "New status window with a night cockpit style, Advanced > Restart, interface in English. Requires Microsoft Edge WebView2 Runtime."
+  "version": "0.4.0",
+  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.4.0/RoxPanel-0.4.0.zip",
+  "sha256": "d0afc3a3ddb3d575c1f4406bc1ecd831ffd0aa309d9164a9228cd5fd9685c9f4",
+  "notes": "Update firmware button: RoxPanel downloads and installs the new RoxFCU firmware (with backup), only when you press it. Requires Microsoft Edge WebView2 Runtime."
 }

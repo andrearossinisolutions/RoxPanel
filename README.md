@@ -18,10 +18,10 @@ The RoxFCU panel has:
 
 ```
  SPD         HDG        ALT      V/S
- 250         090      ·05000    +15oo
+ 250         090      05000·    +15oo
 ```
 
-The display reproduces the FCU conventions: five-digit altitude (5000 ft = `05000`), Mach (`.78`) instead of speed when needed, dashes when a value is "dashed", the dot next to speed, heading and altitude when they are in *managed* mode, and the vertical speed with the last two zeros smaller.
+The display reproduces the FCU conventions: five-digit altitude (5000 ft = `05000`), Mach (`.78`) instead of speed when needed, dashes when a value is "dashed", the dot on the right of speed, heading and altitude when they are in *managed* mode, and the vertical speed with the last two zeros smaller.
 
 RoxPanel also shows the **system status** in real time: whether the simulator responds, whether the device is connected, and whether an update is available.
 
@@ -46,7 +46,7 @@ flowchart LR
 1. **The panel** is seen by the computer as a **USB gamepad** (a single HID interface). When you turn a knob or press a button, it sends a report with the state of all the controls.
 2. **RoxPanel** reads those reports, detects the edges (a rotation, a short or long press) and translates them into **commands for the Fenix FCU**, which it sends directly to the simulator through **SimConnect**.
 3. In the opposite direction RoxPanel **reads the FCU values from the simulator** (again through SimConnect): speed, heading, altitude, vertical speed and their flags. It sends them to the panel, which draws them on the displays. The panel only updates what changes.
-4. The panel and the program check each other with a **heartbeat**: if RoxPanel stops, the display shows `ERROR: NO LINK`; if the simulator does not respond, it shows `SIMCONNECT OFF`.
+4. The panel and the program check each other with a **heartbeat**: if RoxPanel stops, the display shows `ERROR: NO LINK`; if the simulator does not respond, it shows `ERROR: SIM OFF`.
 
 ### Why a gamepad
 
@@ -55,7 +55,7 @@ Some environments, such as cloud PCs, forward to the remote PC only USB devices 
 ### Panel modes
 
 - **Normal operation**: HID gamepad, no disk or console exposed.
-- **Maintenance** (enabled with a jumper at power-up): the panel shows up as a USB disk to update its firmware, and sends no commands.
+- **Maintenance** (enabled with a jumper at power-up, by holding **AP1 + AP2** while plugging it in, or by RoxPanel when it updates the firmware): the panel shows up as a USB disk to update its firmware, and sends no commands.
 
 ## Requirements
 
@@ -97,8 +97,19 @@ Operation logs are in the `logs` folder next to `RoxPanel.exe`.
 
 At startup RoxPanel reads the [`latest.json`](latest.json) file of this repository to know the latest published version. If a newer one exists, the **Update** line turns yellow and tells you which. The app **does not download or install anything by itself**: you download the update by hand from the Releases section. If there is no network, startup continues normally.
 
+### Firmware updates
+
+The firmware of the RoxFCU panel is updated from the RoxPanel window, with the **Update firmware** button (RoxPanel 0.4.0 or later, panel firmware 0.3.0 or later).
+
+- RoxPanel reads [`firmware.json`](firmware.json) of this repository and, if there is a newer firmware, **downloads it in the background** and checks its **SHA-256** hash. When the package is ready the button turns green (**Update ready**). **Nothing is installed until you press it.**
+- The installation puts the panel in maintenance mode, **makes a backup** of its files in `%LOCALAPPDATA%\RoxPanel\firmware-backup`, writes the new files, restarts the panel and checks the new version. **Do not unplug the RoxFCU** until it says *Installation completed*.
+- It needs a PC with the **RoxFCU plugged in directly** (not a cloud PC with USB forwarding: there RoxPanel only tells you that an update is ready).
+- The firmware packages are `RoxFCU-fw-X.Y.Z.zip`, attached to the releases tagged `fw-fcu-vX.Y.Z`.
+- If an update is interrupted, connect `GP22` to `GND` before plugging the panel, then copy the backup files to the `CIRCUITPY` (`ROXFCU`) drive.
+
 ## What is in this version
 
+- **0.4.0**: **Update firmware** button: RoxPanel downloads the new RoxFCU firmware in the background and installs it when you press the button (with backup and version check). Firmware **0.4.0**: the *managed* dots are now on the right of the values (speed, heading, altitude) and the status screens show the firmware version.
 - **0.3.0**: new status window with a night cockpit style, **Advanced > Restart**, and the whole interface in English. The window now needs the Microsoft Edge WebView2 Runtime.
 - **0.2.0**: RoxPanel talks **directly to the simulator through SimConnect**, with no more AAO. Download of `SimConnect.dll` at first start (with your consent), with a dedicated screen. The *managed* dot is now also on speed and heading (with the preselection showing the value and then going back to dashes, like the real FCU). A more compact and tidy status window, with the RoxFCU names. Automatic reconnection if the simulator is closed and reopened.
 - **0.1.0**: first public version. Status window, communication with the RoxFCU panel as an HID gamepad, reading and commanding of the Fenix A320 FCU through AAO, column displays, notice of new versions.
@@ -121,8 +132,9 @@ Ideas under evaluation, no promises on timing:
 
 | File | What it is for |
 |---|---|
-| `latest.json` | Latest version, download address and SHA-256 hash, read by the app |
-| Releases | The `RoxPanel-X.Y.Z.zip` packages |
+| `latest.json` | Latest version of RoxPanel, download address and SHA-256 hash, read by the app |
+| `firmware.json` | Latest RoxFCU firmware, download address, SHA-256 hash and minimum RoxPanel version, read by the app |
+| Releases | The `RoxPanel-X.Y.Z.zip` packages (tag `vX.Y.Z`) and the `RoxFCU-fw-X.Y.Z.zip` firmware (tag `fw-fcu-vX.Y.Z`) |
 
 ## License
 

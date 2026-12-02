@@ -1,0 +1,8 @@
+{
+  "min_roxpanel": "0.4.0",
+  "notes": "Managed dots on the right of the displays, firmware update support",
+  "sha256": "60e548ca6de876d7a54d0302a10c7d47c98f5636e43fe4aef4cd013c75eb18f2",
+  "size": 11645,
+  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/fw-fcu-v0.4.0/RoxFCU-fw-0.4.0.zip",
+  "version": "0.4.0"
+}
