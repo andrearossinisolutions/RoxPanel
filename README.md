@@ -80,6 +80,7 @@ The buttons of the window:
 - **Reconnect**: connects again.
 - **Show log**: shows or hides the operation log.
 - **Advanced > Restart**: closes and restarts RoxPanel, after confirmation.
+- **Update RoxPanel** and **Update firmware**: shown when a newer version of the program or of the panel firmware is ready (see *Updates*).
 - **Exit**: closes RoxPanel.
 
 ### First start without SimConnect.dll
@@ -95,7 +96,18 @@ Operation logs are in the `logs` folder next to `RoxPanel.exe`.
 
 ## Updates
 
-At startup RoxPanel reads the [`latest.json`](latest.json) file of this repository to know the latest published version. If a newer one exists, the **Update** line turns yellow and tells you which. The app **does not download or install anything by itself**: you download the update by hand from the Releases section. If there is no network, startup continues normally.
+At startup RoxPanel reads the [`latest.json`](latest.json) file of this repository to know the latest published version. If a newer one exists, the **Update** line turns yellow and tells you which.
+
+From version 0.5.0 RoxPanel can **update itself**:
+
+- It **downloads the new version in the background** (only from this repository's releases) and checks its **SHA-256** hash and size. When the package is ready the **Update RoxPanel** button turns green.
+- **Nothing is installed until you press it and confirm.** RoxPanel then closes and a small separate program, `RoxPanelUpdater.exe`, replaces the program folder, keeps the previous version in `RoxPanel.old`, and reopens RoxPanel by itself. A window shows the progress: do not turn off the PC while it is open.
+- If the new version does not start (or closes right away), the updater **goes back to the previous version** and tells you. Your `logs`, `SimConnect.dll` and `vendor` folder are carried over.
+- The program folder must be **writable** (a normal user folder, not `Program Files`), and so must its parent folder.
+- If an update is interrupted in the middle (for example a power cut), rename `RoxPanel.old` back to `RoxPanel`.
+- Versions before 0.5.0 do not have the button: install 0.5.0 by hand once.
+
+If there is no network, startup continues normally.
 
 ### Firmware updates
 
@@ -109,6 +121,7 @@ The firmware of the RoxFCU panel is updated from the RoxPanel window, with the *
 
 ## What is in this version
 
+- **0.5.0**: **Update RoxPanel** button: RoxPanel downloads the new version in the background and installs it when you press the button, with a small updater window, a backup in `RoxPanel.old` and an automatic return to the previous version if the new one does not start.
 - **0.4.0**: **Update firmware** button: RoxPanel downloads the new RoxFCU firmware in the background and installs it when you press the button (with backup and version check). Firmware **0.4.0**: the *managed* dots are now on the right of the values (speed, heading, altitude) and the status screens show the firmware version.
 - **0.3.0**: new status window with a night cockpit style, **Advanced > Restart**, and the whole interface in English. The window now needs the Microsoft Edge WebView2 Runtime.
 - **0.2.0**: RoxPanel talks **directly to the simulator through SimConnect**, with no more AAO. Download of `SimConnect.dll` at first start (with your consent), with a dedicated screen. The *managed* dot is now also on speed and heading (with the preselection showing the value and then going back to dashes, like the real FCU). A more compact and tidy status window, with the RoxFCU names. Automatic reconnection if the simulator is closed and reopened.
@@ -118,7 +131,6 @@ The firmware of the RoxFCU panel is updated from the RoxPanel window, with the *
 
 Ideas under evaluation, no promises on timing:
 
-- **Automatic update** of the app from the status window.
 - **Other devices** besides the FCU, with the same approach (a single HID device per panel).
 - **TRK/FPA mode** of the FCU on the displays.
 

@@ -1,6 +1,8 @@
 {
-  "version": "0.4.0",
-  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.4.0/RoxPanel-0.4.0.zip",
-  "sha256": "d0afc3a3ddb3d575c1f4406bc1ecd831ffd0aa309d9164a9228cd5fd9685c9f4",
-  "notes": "Update firmware button: RoxPanel downloads and installs the new RoxFCU firmware (with backup), only when you press it. Requires Microsoft Edge WebView2 Runtime."
+  "version": "0.5.0",
+  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.5.0/RoxPanel-0.5.0.zip",
+  "sha256": "4e22575ade865134e7b79892f2b974b59f877a0f5640a40281251073693cc8dc",
+  "size": 23433672,
+  "min_updater": 1,
+  "notes": "New Update RoxPanel button: RoxPanel can now update itself, with a backup and an automatic return to the previous version. This version has to be installed by hand once. Requires Microsoft Edge WebView2 Runtime."
 }
