@@ -1,8 +1,8 @@
 {
-  "version": "0.5.0",
-  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.5.0/RoxPanel-0.5.0.zip",
-  "sha256": "4e22575ade865134e7b79892f2b974b59f877a0f5640a40281251073693cc8dc",
-  "size": 23433672,
+  "version": "0.6.0",
+  "url": "https://github.com/andrearossinisolutions/RoxPanel/releases/download/v0.6.0/RoxPanel-0.6.0.zip",
+  "sha256": "dea5710dc34bc12006fc837cff2267b06aa418748afa5d30512b2e6bb65a419a",
+  "size": 23434971,
   "min_updater": 1,
-  "notes": "New Update RoxPanel button: RoxPanel can now update itself, with a backup and an automatic return to the previous version. This version has to be installed by hand once. Requires Microsoft Edge WebView2 Runtime."
+  "notes": "Update RoxPanel is now in System and Update RoxFCU is in Devices. Both buttons show the target version. RoxPanel explains how to unblock a downloaded ZIP when Windows blocks startup."
 }

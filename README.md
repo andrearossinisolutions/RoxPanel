@@ -121,6 +121,7 @@ The firmware of the RoxFCU panel is updated from the RoxPanel window, with the *
 
 ## What is in this version
 
+- **0.6.0**: **Update RoxPanel** is now in **System > Update**, and **Update RoxFCU** is in **Devices > RoxFCU firmware**. Both buttons show the target version when the update is ready. If Windows blocks a file from the downloaded ZIP, RoxPanel explains how to unblock the ZIP before extracting it again.
 - **0.5.0**: **Update RoxPanel** button: RoxPanel downloads the new version in the background and installs it when you press the button, with a small updater window, a backup in `RoxPanel.old` and an automatic return to the previous version if the new one does not start.
 - **0.4.0**: **Update firmware** button: RoxPanel downloads the new RoxFCU firmware in the background and installs it when you press the button (with backup and version check). Firmware **0.4.0**: the *managed* dots are now on the right of the values (speed, heading, altitude) and the status screens show the firmware version.
 - **0.3.0**: new status window with a night cockpit style, **Advanced > Restart**, and the whole interface in English. The window now needs the Microsoft Edge WebView2 Runtime.
